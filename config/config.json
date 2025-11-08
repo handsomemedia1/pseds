@@ -1,0 +1,70 @@
+{
+  "system": {
+    "name": "PSEDS",
+    "version": "1.0.0",
+    "description": "Predictive Social Engineering Defense System"
+  },
+  "behavioral_baseline": {
+    "learning_period_days": 14,
+    "min_data_points": 100,
+    "update_frequency_hours": 24,
+    "features": [
+      "response_time",
+      "active_hours",
+      "communication_frequency",
+      "trust_network_size",
+      "cognitive_load_indicators"
+    ]
+  },
+  "risk_scoring": {
+    "weights": {
+      "baseline_deviation": 0.30,
+      "psychological_state": 0.25,
+      "context_alignment": 0.25,
+      "trust_network": 0.20
+    },
+    "thresholds": {
+      "low": 30,
+      "medium": 60,
+      "high": 85,
+      "critical": 95
+    },
+    "adaptive_learning": true
+  },
+  "zk_proof": {
+    "curve": "bn128",
+    "proof_types": [
+      "identity_verification",
+      "intent_confirmation",
+      "authority_chain"
+    ],
+    "challenge_timeout_seconds": 60
+  },
+  "monitoring": {
+    "powershell": {
+      "enabled": true,
+      "interval_seconds": 5,
+      "track_processes": true,
+      "track_network": true,
+      "track_files": true,
+      "track_clipboard": true
+    },
+    "security_events": {
+      "privilege_escalation": true,
+      "screen_sharing": true,
+      "suspicious_network": true,
+      "unusual_file_access": true
+    }
+  },
+  "alerts": {
+    "channels": ["console", "log", "email"],
+    "rate_limit_minutes": 5,
+    "escalation_enabled": true
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "json",
+    "rotation": "daily",
+    "retention_days": 30
+  }
+}
